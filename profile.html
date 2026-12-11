@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Chi tiết kênh YouTube — Bảng Xếp Hạng YouTube</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Thông tin chi tiết, thống kê subscribers, số video, liên kết mạng xã hội và xếp hạng của kênh YouTube.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <header class="site-navbar">
+        <nav class="navbar navbar-expand navbar-light container" aria-label="Điều hướng chính">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-icon" aria-hidden="true"><i class="fa fa-play"></i></span>
+                <span>YouTube Ranking</span>
+            </a>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Bảng xếp hạng</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="profile.html" aria-current="page">Chi tiết kênh</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="profile-page-wrap">
+        <div class="container">
+            <!-- Not Found Fallback -->
+            <section id="profile-not-found" class="empty-state" hidden>
+                <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+                <h1 class="h4 font-weight-bold">Không tìm thấy thông tin kênh</h1>
+                <p class="text-muted mb-3">
+                    Mã kênh YouTube không tồn tại trong dữ liệu <code>channels-data.js</code>.
+                </p>
+                <a href="index.html" class="btn btn-detail">
+                    <i class="fa fa-arrow-left mr-1" aria-hidden="true"></i> Quay lại bảng xếp hạng
+                </a>
+            </section>
+
+            <!-- Profile Content -->
+            <div id="profile-content">
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb" class="main-breadcrumb mb-3">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+                        <li class="breadcrumb-item">
+                            <a id="breadcrumb-category-link" href="index.html">Thể loại</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-channel-name">
+                            Chi tiết kênh
+                        </li>
+                    </ol>
+                </nav>
+
+                <!-- Channel Banner -->
+                <section class="channel-banner-card" aria-label="Ảnh bìa kênh">
+                    <div class="channel-banner-media">
+                        <img
+                            id="channel-banner-img"
+                            src="img/channel/banner/default-channel-banner.jpg"
+                            alt="Ảnh bìa kênh YouTube"
+                            width="1200"
+                            height="255"
+                            fetchpriority="high"
+                        >
+                        <div class="channel-banner-overlay">
+                            <span class="banner-rank-badge" id="banner-rank-badge">Hạng #1</span>
+                            <span class="badge badge-light px-3 py-2 font-weight-bold" id="banner-category-badge">
+                                YouTube
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bootdey 2-Column Profile Layout -->
+                <div class="row gutters-sm">
+                    <!-- Left Column -->
+                    <div class="col-md-4 mb-3">
+                        <div class="card profile-card">
+                            <div class="card-body">
+                                <div class="d-flex flex-column align-items-center text-center">
+                                    <img
+                                        id="channel-avatar-img"
+                                        src="img/channel/500x500/default-channel-thumbnail.jpg"
+                                        alt="Ảnh đại diện kênh"
+                                        class="profile-avatar"
+                                        width="140"
+                                        height="140"
+                                        fetchpriority="high"
+                                    >
+                                    <div class="mt-3">
+                                        <h1 class="h4 font-weight-bold mb-1" id="profile-name">Tên kênh</h1>
+                                        <p class="text-primary font-weight-bold mb-1" id="profile-handle">@handle</p>
+                                        <p class="text-muted small mb-3" id="profile-subtitle">Thể loại · Subscribers</p>
+                                        <div class="d-flex flex-wrap justify-content-center" style="gap: 8px;">
+                                            <a
+                                                id="youtube-channel-btn"
+                                                href="#"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="btn btn-youtube btn-sm"
+                                            >
+                                                <i class="fa fa-youtube-play mr-1" aria-hidden="true"></i> Mở YouTube
+                                            </a>
+                                            <a id="back-to-ranking-btn" href="index.html" class="btn btn-outline-primary btn-sm">
+                                                <i class="fa fa-list-ol mr-1" aria-hidden="true"></i> Bảng xếp hạng
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links Card -->
+                        <div class="card profile-card mt-3">
+                            <div class="card-header bg-white font-weight-bold border-bottom">
+                                <i class="fa fa-share-alt text-primary mr-2" aria-hidden="true"></i>Liên kết mạng xã hội
+                            </div>
+                            <ul class="list-group list-group-flush" id="social-links-list"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-8">
+                        <div class="card profile-card mb-3">
+                            <div class="card-header bg-white font-weight-bold border-bottom">
+                                <i class="fa fa-info-circle text-primary mr-2" aria-hidden="true"></i>Thông tin chi tiết kênh
+                            </div>
+                            <div class="card-body">
+                                <div class="row detail-row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-0">Tên kênh</h6>
+                                    </div>
+                                    <div class="col-sm-8 text-secondary font-weight-bold" id="detail-name">—</div>
+                                </div>
+                                <hr>
+                                <div class="row detail-row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-0">Handle</h6>
+                                    </div>
+                                    <div class="col-sm-8 text-secondary" id="detail-handle">—</div>
+                                </div>
+                                <hr>
+                                <div class="row detail-row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-0">Channel ID</h6>
+                                    </div>
+                                    <div class="col-sm-8 text-secondary d-flex flex-wrap align-items-center">
+                                        <code class="channel-id-code" id="detail-id">—</code>
+                                        <button type="button" id="copy-id-btn" class="copy-id-btn">Sao chép</button>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row detail-row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-0">Thể loại</h6>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <span class="badge badge-primary px-3 py-1" id="detail-category">—</span>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row detail-row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-0">Người đăng ký</h6>
+                                    </div>
+                                    <div class="col-sm-8 detail-metric-big" id="detail-subscribers">—</div>
+                                </div>
+                                <hr>
+                                <div class="row detail-row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-0">Tổng số video</h6>
+                                    </div>
+                                    <div class="col-sm-8 text-secondary" id="detail-videos">—</div>
+                                </div>
+                                <hr>
+                                <div class="row detail-row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-0">Tổng lượt xem</h6>
+                                    </div>
+                                    <div class="col-sm-8 text-secondary" id="detail-views">—</div>
+                                </div>
+                                <hr>
+                                <div class="row detail-row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-0">Ngày tạo kênh</h6>
+                                    </div>
+                                    <div class="col-sm-8 text-secondary" id="detail-published">—</div>
+                                </div>
+                                <hr>
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <h6 class="mb-1">Mô tả kênh</h6>
+                                    </div>
+                                    <div class="col-sm-8 text-secondary" id="detail-description">—</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom 2-Column Metric & Related Cards -->
+                        <div class="row gutters-sm">
+                            <div class="col-sm-6 mb-3">
+                                <div class="card profile-card h-100">
+                                    <div class="card-body">
+                                        <h2 class="h6 font-weight-bold d-flex align-items-center mb-3">
+                                            <i class="fa fa-bar-chart text-info mr-2" aria-hidden="true"></i>
+                                            Chỉ số &amp; Xếp hạng
+                                        </h2>
+                                        <div id="channel-metrics-bars"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <div class="card profile-card h-100">
+                                    <div class="card-body">
+                                        <h2 class="h6 font-weight-bold d-flex align-items-center mb-3">
+                                            <i class="fa fa-th-list text-primary mr-2" aria-hidden="true"></i>
+                                            Kênh cùng thể loại
+                                        </h2>
+                                        <div id="related-channels-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Neighbor Channels Navigation -->
+                        <div id="neighbor-channels-nav" class="neighbor-nav" aria-label="Chuyển kênh liền kề trên bảng xếp hạng"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            Dữ liệu hồ sơ kênh được nạp từ <code>channels-data.js</code>.
+        </div>
+    </footer>
+
+    <script src="channels-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

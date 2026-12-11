@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Bảng Xếp Hạng Kênh YouTube — Top Subscribers</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bảng xếp hạng các kênh YouTube hàng đầu theo số lượng người đăng ký (Subscribers) từ lớn đến nhỏ, phân trang 20 kênh mỗi trang.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <header class="site-navbar">
+        <nav class="navbar navbar-expand navbar-light container" aria-label="Điều hướng chính">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-icon" aria-hidden="true"><i class="fa fa-play"></i></span>
+                <span>YouTube Ranking</span>
+            </a>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html" aria-current="page">Bảng xếp hạng</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="profile.html">Chi tiết Top #1</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="event-schedule-area-two">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <div class="title-text">
+                            <h1>Bảng Xếp Hạng Kênh YouTube</h1>
+                        </div>
+                        <p>
+                            Danh sách các kênh YouTube được sắp xếp theo số lượng người đăng ký (Subscribers) từ lớn đến nhỏ.
+                            Hiển thị 20 kênh trên mỗi trang, nhấn vào từng kênh để xem hồ sơ chi tiết.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Statistics -->
+            <section class="stats-strip" aria-label="Thống kê tổng quan">
+                <div class="stat-pill">
+                    <div class="stat-pill-icon red" aria-hidden="true">
+                        <i class="fa fa-youtube-play"></i>
+                    </div>
+                    <div>
+                        <div class="stat-pill-value" id="stat-total-channels">0</div>
+                        <div class="stat-pill-label">Tổng số kênh</div>
+                    </div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-pill-icon purple" aria-hidden="true">
+                        <i class="fa fa-users"></i>
+                    </div>
+                    <div>
+                        <div class="stat-pill-value" id="stat-total-subs">0</div>
+                        <div class="stat-pill-label">Tổng Subscribers</div>
+                    </div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-pill-icon pink" aria-hidden="true">
+                        <i class="fa fa-tags"></i>
+                    </div>
+                    <div>
+                        <div class="stat-pill-value" id="stat-total-categories">0</div>
+                        <div class="stat-pill-label">Thể loại nội dung</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Category Tabs (Bootdey Custom Tab Style) -->
+                    <ul class="nav custom-tab" id="category-tabs" role="tablist" aria-label="Lọc theo thể loại"></ul>
+
+                    <!-- Search & Count Toolbar -->
+                    <div class="ranking-toolbar">
+                        <div class="search-box">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                            <label for="channel-search" class="sr-only">Tìm kiếm kênh YouTube</label>
+                            <input
+                                type="search"
+                                id="channel-search"
+                                class="form-control"
+                                placeholder="Tìm theo tên kênh, @handle hoặc mô tả..."
+                                autocomplete="off"
+                            >
+                            <button
+                                type="button"
+                                id="search-clear-btn"
+                                class="search-clear-btn"
+                                aria-label="Xóa từ khóa tìm kiếm"
+                            >
+                                <i class="fa fa-times" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="ranking-count-status" id="ranking-count-status"></div>
+                    </div>
+
+                    <!-- Live status announcement for screen readers -->
+                    <div id="ranking-live-status" class="sr-only-live" aria-live="polite"></div>
+
+                    <!-- Responsive Ranking Table -->
+                    <div
+                        id="ranking-table-wrapper"
+                        class="table-wrapper"
+                        tabindex="0"
+                        role="region"
+                        aria-labelledby="ranking-table-caption"
+                    >
+                        <table class="table ranking-table">
+                            <caption id="ranking-table-caption">
+                                Bảng xếp hạng kênh YouTube theo số lượng người đăng ký từ cao đến thấp
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th class="text-center" scope="col">Hạng</th>
+                                    <th scope="col">Ảnh kênh</th>
+                                    <th scope="col">Thông tin kênh</th>
+                                    <th class="text-right" scope="col">Subscribers</th>
+                                    <th class="text-center" scope="col">Chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ranking-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State when Search has 0 results -->
+                    <div id="empty-state" class="empty-state" hidden>
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <h2 class="h5 font-weight-bold">Không tìm thấy kênh phù hợp</h2>
+                        <p class="text-muted mb-3">Thử thay đổi từ khóa tìm kiếm hoặc chọn lại tab "Tất cả".</p>
+                        <button type="button" id="reset-filter-btn" class="btn btn-detail btn-sm">
+                            Đặt lại bộ lọc
+                        </button>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div id="pagination-bar" class="pagination-bar">
+                        <div id="pagination-info" class="pagination-info"></div>
+                        <nav aria-label="Phân trang bảng xếp hạng">
+                            <ul id="pagination-list" class="pagination"></ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            Dữ liệu bảng xếp hạng được nạp từ <code>channels-data.js</code> · Hiển thị 20 kênh / trang.
+        </div>
+    </footer>
+
+    <script src="channels-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
